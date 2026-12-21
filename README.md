@@ -100,6 +100,9 @@ cargo run --release --locked --manifest-path interop/Cargo.toml -- ../biscuit-c/
 
 ## Check the bare-metal C object
 
+See [portability checks](PORTABILITY.md) for WASI execution and additional
+cross-builds for Arm Linux and ESP32-S3.
+
 Run `python3 cross.py` with Clang supporting Arm and RISC-V, plus `llvm-nm` and
 `llvm-size` on PATH. Specify `--c`, `--clang` or `--llvm-bin` for other
 locations. If the installed Clang lacks a target, use the Clang bundled with
