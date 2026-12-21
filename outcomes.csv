@@ -1,0 +1,55 @@
+sample,validation,reference,c,rust
+1,,unauthorized,unauthorized,unauthorized
+2,,signature,signature,signature
+3,,format,format,format
+4,,signature,signature,signature
+5,,signature,signature,signature
+6,,signature,signature,signature
+7,,unauthorized,unauthorized,unauthorized
+8,,unauthorized,unauthorized,unauthorized
+9,,unauthorized,unauthorized,unauthorized
+10,,unauthorized,unauthorized,unauthorized
+11,,unauthorized,unauthorized,unauthorized
+12,file1,allow/0,allow/0,allow/0
+12,file2,unauthorized,unauthorized,unauthorized
+13,file1,allow/0,allow/0,allow/0
+13,file2,unauthorized,unauthorized,unauthorized
+14,file1,unauthorized,unauthorized,unsupported_language
+14,file123,allow/0,allow/0,unsupported_language
+15,,allow/0,allow/0,allow/0
+16,,unauthorized,unauthorized,unauthorized
+17,,allow/0,allow/0,unsupported_language
+18,,invalid_block_rule,invalid_block_rule,invalid_block_rule
+19,,unauthorized,unauthorized,unauthorized
+20,,allow/0,allow/0,allow/0
+21,,allow/0,allow/0,allow/0
+22,,allow/0,allow/0,allow/0
+23,,unauthorized,unauthorized,unauthorized
+24,,allow/0,allow/0,allow/0
+25,"A, B",allow/0,allow/0,allow/0
+25,"A, invalid",unauthorized,unauthorized,unauthorized
+25,no matches,unauthorized,unauthorized,unauthorized
+26,,allow/3,allow/3,allow/3
+27,,overflow,overflow,expression
+28,,allow/0,allow/0,allow/0
+29,,allow/0,allow/0,allow/0
+29,rejection,unauthorized,unauthorized,unauthorized
+29,rejection with or,unauthorized,unauthorized,unauthorized
+30,,allow/0,allow/0,allow/0
+30,rejection1,unauthorized,unauthorized,unauthorized
+30,rejection2,unauthorized,unauthorized,unauthorized
+30,rejection3,unauthorized,unauthorized,unauthorized
+31,,allow/0,allow/0,allow/0
+31,evaluate to false,unauthorized,unauthorized,unauthorized
+32,,allow/0,allow/0,unsupported_language
+32,shadowing,shadowed_variable,shadowed_variable,unsupported_language
+33,,allow/0,allow/0,unsupported_language
+34,,allow/0,allow/0,unsupported_language
+35,,allow/0,allow/0,unsupported_language
+36,,allow/0,unsupported_algorithm,unsupported_algorithm
+37,,allow/0,unsupported_algorithm,unsupported_algorithm
+38,,allow/0,allow/0,unsupported_language
+38,right-hand side does not catch errors,invalid_type,invalid_type,unsupported_language
+39,,format,format,format
+40,,allow/0,unsupported_algorithm,unsupported_algorithm
+41,,allow/0,unsupported_algorithm,unsupported_algorithm

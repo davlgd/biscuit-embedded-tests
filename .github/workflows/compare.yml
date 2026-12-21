@@ -1,0 +1,56 @@
+name: compare
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      c_ref:
+        description: Trusted biscuit-c ref
+        default: v0.11.0
+      rust_ref:
+        description: Trusted biscuit-embedded ref
+        default: v0.1.0
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        cc: [clang, gcc]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: suite
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: davlgd/biscuit-c
+          ref: ${{ inputs.c_ref || vars.BISCUIT_C_REF || 'v0.11.0' }}
+          path: biscuit-c
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: davlgd/biscuit-embedded
+          ref: ${{ inputs.rust_ref || vars.BISCUIT_EMBEDDED_REF || 'v0.1.0' }}
+          path: biscuit-embedded
+      - run: |
+          git -C biscuit-c rev-parse HEAD
+          git -C biscuit-embedded rev-parse HEAD
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+          curl -fsSL --retry 3 https://static.crates.io/crates/biscuit-auth/biscuit-auth-7.0.0.crate -o samples.crate
+      - name: Check both public APIs
+        working-directory: suite
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+          CC: ${{ matrix.cc }}
+        run: |
+          rustfmt --edition 2024 --check observe.rs
+          python3 -m unittest -v
+          flags=()
+          if [ "$CC" = clang ]; then flags+=(--sanitize); fi
+          python3 compare.py ../samples.crate "${flags[@]}" --csv actual.csv
+          diff -u outcomes.csv actual.csv
