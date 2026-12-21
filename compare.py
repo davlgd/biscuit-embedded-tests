@@ -52,6 +52,9 @@ def build_rust(out, rust, archive):
     for name in ("Cargo.toml", "Cargo.lock", "README.md"):
         shutil.copyfile(rust / name, out / name)
     shutil.copytree(rust / "src", out / "src")
+    if (rust / "examples/delegate.rs").is_file():
+        (out / "examples").mkdir()
+        shutil.copyfile(rust / "examples/delegate.rs", out / "examples/delegate.rs")
     (out / "tests").mkdir()
     subprocess.run(
         [sys.executable, rust / "tools/corpus.py", archive],

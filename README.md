@@ -12,7 +12,7 @@ explicitly reject features outside their supported subsets.
 
 Use a C99 compiler, Python 3.12 or later and Rust with Cargo (tested with
 1.100.1). Place trusted checkouts of all three projects side by side. The
-default CI targets are biscuit-c v0.11.0 and biscuit-embedded v0.2.0.
+default CI targets are biscuit-c v0.12.0 and biscuit-embedded v0.3.0.
 From this directory, run the following commands.
 
 ```sh
@@ -35,8 +35,8 @@ personal tokens or keys.
 
 ## Read the results
 
-[Recorded outcomes](outcomes.csv) from biscuit-c `3601dc6` and
-biscuit-embedded `afad2a3` give the following baseline.
+[Recorded outcomes](outcomes.csv) from biscuit-c `eec1b2e` and
+biscuit-embedded `26b3e6f` give the following baseline.
 
 | Implementation | Matched | Unsupported language | Unsupported algorithm |
 | --- | ---: | ---: | ---: |
@@ -63,6 +63,8 @@ match. The unsupported columns count only explicitly checked exclusions.
   (closures), 033 and 034 (type operations and collections), 035 (host calls)
   and 038 (error handling). These six tokens represent eight validations. Both
   implementations check the two outcomes for the literal pattern in 014.
+  Keep shared patterns and input ASCII. C matches a byte for a dot and
+  character classes. Rust works on Unicode scalar values.
 - The [scorer](compare.py) groups unknown symbols and malformed signatures as
   format errors. On sample 027 it checks C overflow and Rust's broader expression
   error. It checks failed authorization by category, without comparing every
@@ -86,7 +88,15 @@ The [delegation harness](interop/README.md) runs separate C and Rust adapters
 on identical disposable inputs. It uses the official biscuit-auth 7.0.0
 library live to verify both sealed results, denial inheritance and the full
 sequence of existing revocation IDs. This optional test needs builds that
-include the attenuation extension.
+include the attenuation extension. Install pkg-config and the libsodium
+development package for the C host adapter. The default C header needs neither.
+
+```sh
+make -C ../biscuit-c delegation CC=clang
+cargo build --manifest-path ../biscuit-embedded/Cargo.toml --release --locked --features attenuation --example delegate
+cargo test --release --locked --manifest-path interop/Cargo.toml
+cargo run --release --locked --manifest-path interop/Cargo.toml -- ../biscuit-c/build/delegate ../biscuit-embedded/target/release/examples/delegate
+```
 
 ## Check the bare-metal C object
 
