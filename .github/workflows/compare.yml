@@ -7,10 +7,10 @@ on:
     inputs:
       c_ref:
         description: Trusted biscuit-c ref
-        default: v0.11.0
+        default: v0.12.0
       rust_ref:
         description: Trusted biscuit-embedded ref
-        default: v0.1.0
+        default: v0.3.0
 permissions:
   contents: read
 jobs:
@@ -29,18 +29,18 @@ jobs:
         with:
           persist-credentials: false
           repository: davlgd/biscuit-c
-          ref: ${{ inputs.c_ref || vars.BISCUIT_C_REF || 'v0.11.0' }}
+          ref: ${{ inputs.c_ref || vars.BISCUIT_C_REF || 'v0.12.0' }}
           path: biscuit-c
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           repository: davlgd/biscuit-embedded
-          ref: ${{ inputs.rust_ref || vars.BISCUIT_EMBEDDED_REF || 'v0.1.0' }}
+          ref: ${{ inputs.rust_ref || vars.BISCUIT_EMBEDDED_REF || 'v0.3.0' }}
           path: biscuit-embedded
       - run: |
           git -C biscuit-c rev-parse HEAD
           git -C biscuit-embedded rev-parse HEAD
-          rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,llvm-tools-preview
           curl -fsSL --retry 3 https://static.crates.io/crates/biscuit-auth/biscuit-auth-7.0.0.crate -o samples.crate
       - name: Check both public APIs
         working-directory: suite
@@ -54,3 +54,24 @@ jobs:
           if [ "$CC" = clang ]; then flags+=(--sanitize); fi
           python3 compare.py ../samples.crate "${flags[@]}" --csv actual.csv
           diff -u outcomes.csv actual.csv
+      - name: Check bare-metal C objects
+        if: matrix.cc == 'clang'
+        working-directory: suite
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+        run: |
+          host=$(rustc -vV | sed -n 's/^host: //p')
+          python3 cross.py --llvm-bin "$(rustc --print sysroot)/lib/rustlib/$host/bin"
+      - name: Verify sealed children with biscuit-auth 7
+        if: matrix.cc == 'clang'
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsodium-dev
+          make -C biscuit-c delegation CC=clang
+          cargo build --manifest-path biscuit-embedded/Cargo.toml --release --locked --features attenuation --example delegate
+          cd suite
+          cargo fmt --manifest-path interop/Cargo.toml --check
+          cargo test --release --locked --manifest-path interop/Cargo.toml
+          cargo run --release --locked --manifest-path interop/Cargo.toml -- ../biscuit-c/build/delegate ../biscuit-embedded/target/release/examples/delegate
