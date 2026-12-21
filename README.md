@@ -76,9 +76,17 @@ report storage exhaustion with one byte of scratch space, and separately
 report exhaustion of a one-step work budget. The units of work and storage
 models differ.
 
-This is a fixed sample comparison. It does not execute the official library
-live, measure device performance, prove general compatibility or certify
-production use.
+The fixed sample comparison reads the published oracle and does not run the
+official library live. It does not measure device performance, prove general
+compatibility or certify production use.
+
+## Verify attenuation with the official issuer
+
+The [delegation harness](interop/README.md) runs separate C and Rust adapters
+on identical disposable inputs. It uses the official biscuit-auth 7.0.0
+library live to verify both sealed results, denial inheritance and the full
+sequence of existing revocation IDs. This optional test needs builds that
+include the attenuation extension.
 
 ## Check the bare-metal C object
 

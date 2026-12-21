@@ -1,0 +1,11 @@
+[package]
+name = "biscuit-delegation-check"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+biscuit-auth = { version = "=7.0.0", default-features = false, features = ["unsafe-protobuf-access"] }
+prost = "0.14"
+zeroize = "1"
