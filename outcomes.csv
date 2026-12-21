@@ -14,8 +14,8 @@ sample,validation,reference,c,rust
 12,file2,unauthorized,unauthorized,unauthorized
 13,file1,allow/0,allow/0,allow/0
 13,file2,unauthorized,unauthorized,unauthorized
-14,file1,unauthorized,unauthorized,unsupported_language
-14,file123,allow/0,allow/0,unsupported_language
+14,file1,unauthorized,unauthorized,unauthorized
+14,file123,allow/0,allow/0,allow/0
 15,,allow/0,allow/0,allow/0
 16,,unauthorized,unauthorized,unauthorized
 17,,allow/0,allow/0,unsupported_language

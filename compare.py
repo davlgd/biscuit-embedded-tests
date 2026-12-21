@@ -15,9 +15,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DIGEST = "b98389a2e862dbf5439960e340fe708aee319e6eacaa360b4426afb1cc859f6e"
-REQUESTS = "9f9f97c27cb2b5917a33c3c31ac5d7a7482ddc9102b7100055af56a14122f0a8"
+REQUESTS = "d65ca416666042b65dfaa266d68a8a2eefabc0c860889c921cfb708f5ed9ccb5"
 ECDSA = {36, 37, 40, 41}
-LANGUAGE = {14, 17, 32, 33, 34, 35, 38}
+LANGUAGE = {17, 32, 33, 34, 35, 38}
 
 
 def require(condition, message):

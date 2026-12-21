@@ -39,6 +39,11 @@ fn main() {
     assert!((1..=MAX_TOKEN).contains(&size));
     let decision =
         Workspace::new().decide(&token[..size], Root::new(&root), revoked, space, &request);
+    let allowed = match decision {
+        Ok(Decision::Allow { policy }) => Some(policy),
+        _ => None,
+    };
+    assert_eq!(Decision::allowed_policy(decision), allowed);
     let label = match decision {
         Ok(Decision::Allow { policy }) => {
             println!("allow/{policy}");
